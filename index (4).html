@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afreen-এর জন্য শুভকামনা</title>
+<style>
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:linear-gradient(135deg,#fde2e4,#e2ecfd); font-family:sans-serif; }
+  .card { background:#fff; margin:16px; padding:32px 24px; max-width:360px; border-radius:20px;
+          text-align:center; box-shadow:0 10px 30px rgba(0,0,0,.1); }
+  h1 { color:#c2527a; font-size:26px; }
+  p { color:#444; font-size:18px; line-height:1.7; }
+  button { margin-top:8px; padding:12px 24px; border:0; background:#c2527a; color:#fff; border-radius:24px; font-size:16px; }
+  .page { display:none; } .page.on { display:block; }
+  .fall { position:fixed; top:-40px; font-size:28px; pointer-events:none; animation:fall 4s linear forwards; }
+  @keyframes fall { to { transform:translateY(110vh) rotate(360deg); } }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="page on"><h1>হ্যালো Afreen! 👋</h1><p>কালকের পরীক্ষার জন্য তোমার একটা জিনিস আছে।</p><button onclick="go(1)">দেখি →</button></div>
+    <div class="page"><h1>ছোট্ট টিপস 📚</h1><p>আগে প্রশ্ন ভালো করে পড়ো, জানা উত্তরগুলো আগে লেখো, আর রাতে ঠিকমতো ঘুমাও।</p><button onclick="go(2)">তারপর →</button></div>
+    <div class="page"><h1>প্রস্তুত? 👀</h1><p>পরের পাতায় একটা সারপ্রাইজ আছে।</p><button onclick="go(3);party()">সারপ্রাইজ খোলো 🎁</button></div>
+    <div class="page"><h1>Best of Luck! 🎉</h1><p style="font-size:64px;margin:8px">🏆</p><p>তোমার পরীক্ষা অনেক ভালো হোক।</p><p>— Saru</p><button onclick="go(0)">আবার দেখো</button></div>
+  </div>
+<script>
+function go(n){document.querySelectorAll('.page').forEach((p,i)=>p.classList.toggle('on',i===n));}
+function party(){for(let i=0;i<60;i++){const e=document.createElement('span');e.className='fall';e.textContent=['🌸','🎉','✨','🌼'][i%4];e.style.left=Math.random()*95+'vw';e.style.animationDelay=Math.random()*2+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),6500);}}
+</script>
+</body>
+</html>
